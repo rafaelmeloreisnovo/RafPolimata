@@ -64,7 +64,7 @@ int main(void){
     }
     puts("BITRAF_B20C=PASS_SCOPED");
     puts("EXHAUSTIVE=8000 STRICT_CANONICAL=YES INVALID=REJECTED");
-    puts("FIAT64_BASE60=TOKEN_VAZIO ORIGINAL_TERMUX=NOT_RUN");
-    puts("CLAIM_ALLOWED=false PHYSICAL_ARM32=TOKEN_VAZIO");
+    puts("FIAT64_BASE60=TOKEN_VAZIO ORIGINAL_TERMUX=NOT_RUN"); /* CLOSURE_L11: open mapping/source gaps. */
+    puts("CLAIM_ALLOWED=false PHYSICAL_ARM32=TOKEN_VAZIO"); /* CLOSURE_L2: device evidence required. */
     return 0;
 }
