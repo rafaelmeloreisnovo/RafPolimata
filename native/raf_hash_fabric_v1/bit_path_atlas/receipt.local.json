@@ -1,0 +1,61 @@
+{
+  "schema": "rafpolimata.bit-path-atlas.local-receipt.v1",
+  "base": "714be9f4f3058279c6ce50afb581c2bb7ea8e2cb",
+  "tested_source_head": "f8670d875d038c9b8461f434739542df8c455fa3",
+  "status": "PASS_SCOPED_LOCAL",
+  "claim_allowed": false,
+  "environment": "hosted Linux x86_64; local cc and Clang cross-target",
+  "commands": [
+    "python -m unittest -v test_atlas",
+    "python test_bit_gate.py",
+    "clang --target=<target> -std=c11 -O2 -Wall -Wextra -Werror -ffreestanding -fno-builtin -nostdinc -fno-stack-protector -c bit_gate.c; nm -u <object>"
+  ],
+  "exit_codes": [
+    0,
+    0,
+    0
+  ],
+  "results": {
+    "unittest": 4,
+    "golden_vectors": 35,
+    "random_word_operations": 30000,
+    "negative_c": 5,
+    "logical_word_events_replayed": 792,
+    "bit_rows_replayed": 25344,
+    "object_targets": [
+      "armv7a-none-eabi",
+      "aarch64-none-elf",
+      "x86_64-none-elf",
+      "riscv64-none-elf",
+      "riscv32-none-elf",
+      "i686-none-elf"
+    ],
+    "undefined_symbols_observed": 0,
+    "scope": "BLAKE3 unkeyed 32-byte one-shot; C 1..32-bit ADD/XOR/ROR"
+  },
+  "blobs": {
+    "atlas.py": "1c3d3d57c6d6a9b560fd2fc1ecd57ff6334e801e",
+    "test_atlas.py": "6e2ce05cc4a78d00d0b14b2a98f81beb7aa85a99",
+    "vectors.txt": "be77108246d6ada8ef6911688d4cfb08b44ac2c2",
+    "bit_gate.c": "4411c58eb10e43354b972c7c901ccc1099902b7d",
+    "test_bit_gate.py": "206325a1db7e1f1e7121506892e8ffdcfcfeb09c"
+  },
+  "sha256": {
+    "atlas.py": "408426995d0b43d05b5ade721d8dd4c0efbc7c9341ab8e63d8128660e81bb345",
+    "test_atlas.py": "59b636bd0741ffcd8136747a2834cc1e93ad19f5660908443b590b5c160e1628",
+    "vectors.txt": "ecdeac452422edb7d58712b1167647c26e8cd12d3d8de92d544843479621134f",
+    "bit_gate.c": "fbacb8e39fdd331d5d647c8f05a1c757ec8c5a5a469484fc57115bc949ffb0f4",
+    "test_bit_gate.py": "b9c3771e249e4d03ce3e7ef90b1c674ebefd771b6575e7816e7dcbdeca03118d"
+  },
+  "gaps": {
+    "full_repo_regression": "NOT_RUN",
+    "exact_head_ci": "NOT_RUN",
+    "official_executable_comparison": "NOT_RUN",
+    "isa_trace": "NOT_RUN",
+    "microarchitectural_model": "NOT_RUN",
+    "hardware_cycles": null,
+    "device": "NOT_RUN",
+    "license": "REVIEW_REQUIRED",
+    "independent_replication": "NOT_RUN"
+  }
+}
