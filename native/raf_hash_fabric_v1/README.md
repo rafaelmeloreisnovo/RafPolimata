@@ -163,3 +163,7 @@ A later working-container experiment produced a **local** BLAKE3 known-answer-te
 3. Re-run official known-answer vectors from that exact commit.
 4. Add NEON 4-way, AVX2 8-way and AVX-512 16-way backends only after scalar equivalence.
 5. Record cycles/byte, code size, symbol count, branches and rollback behavior separately.
+
+## Bit Path Atlas V1 — experimental successor
+
+See [bit_path_atlas/README.md](bit_path_atlas/README.md) for the bounded logical-DAG and freestanding bit-row observer, local test receipt, official baseline and future ISA/hardware routes. This is an isolated research module; it does not change the hash fabric ABI, production runtime, license scope or claim gates.
