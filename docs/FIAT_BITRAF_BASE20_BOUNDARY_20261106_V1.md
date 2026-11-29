@@ -14,5 +14,5 @@ The user-provided symbolic BITRAF64 has 64 Unicode glyphs; provided JS emits 60 
 ## Gates
 - Tests exhaustively check all 8000 indices, state roundtrip, digits20 EV3 consistency, negative index 8000/65535, null, lowercase, length, reserved glyph, outputs unchanged.
 - Hosted GCC/Clang exact HEAD plus ARMv7 freestanding object are proposed CI gates, not device measurements.
-- Original Termux file bytes, actual BLAKE3, ZIPRAF persistence, source-to-format mapping, base60, human approval and physical ARM32 remain TOKEN_VAZIO.
+- Original Termux file bytes, actual BLAKE3, ZIPRAF persistence, source-to-format mapping, base60, human approval and physical ARM32 remain TOKEN_VAZIO (CLOSURE_L11 for gap routing and owner decision; CLOSURE_L2 for physical runtime). These references govern the open gaps, not their resolution.
 - No source files outside these additions altered; no merge, release, database or device changes. Rollback = close draft branch, retain predecessor and issue successor receipt.
