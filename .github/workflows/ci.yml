@@ -163,6 +163,7 @@ jobs:
       - name: Audit repository structure
         run: python3 scripts/audit_repository_structure.py --depth 5
 
+      # OE1/OE3 mirror release-blocking gates in configs/operational_excellence.yml.
       - name: Operational excellence contract validator (OE1)
         run: |
           set -euo pipefail
