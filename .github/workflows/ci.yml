@@ -163,6 +163,15 @@ jobs:
       - name: Audit repository structure
         run: python3 scripts/audit_repository_structure.py --depth 5
 
+      # OE1/OE3 mirror release-blocking gates in configs/operational_excellence.yml.
+      - name: Operational excellence contract validator (OE1)
+        run: |
+          set -euo pipefail
+          gcc -std=c11 -Wall -Wextra -Werror \
+            tools/raf_validate_operational_excellence.c \
+            -o build_operational_validate
+          ./build_operational_validate
+
       - name: Emit repository universe matrix
         run: |
           python3 scripts/emit_repository_universe_matrix.py
@@ -297,6 +306,15 @@ jobs:
 
       - name: Runtime router CI gate (7 cases, Item E)
         run: python3 tests/test_runtime_router.py
+
+      - name: Runtime benchmark smoke gate (OE3)
+        run: |
+          set -euo pipefail
+          gcc -std=c11 -Wall -Wextra -Werror \
+            -D_POSIX_C_SOURCE=200809L -IBenchmark \
+            Benchmark/raf_runtime_benchmark.c \
+            -o build_runtime_benchmark
+          ./build_runtime_benchmark
 
       - name: Codegen equivalence-family test (deterministic multi-encoding MOV family)
         run: |
